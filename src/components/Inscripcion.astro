@@ -1,0 +1,16 @@
+---
+import { contacto } from '../data/carrera';
+---
+
+<section id="inscripcion" class="py-16 sm:py-24" aria-labelledby="inscripcion-titulo">
+  <div class="container-page grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+    <header>
+      <p class="eyebrow">Inscripción</p>
+      <h2 id="inscripcion-titulo" class="section-title">Cómo inscribirte</h2>
+    </header>
+
+    <p class="text-lg leading-relaxed text-muted lg:self-end lg:text-xl">
+      Escribinos por <a href={contacto.whatsapp} target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span></a> o por <a href={`mailto:${contacto.email}`}>mail</a> para recibir fechas, aranceles y el formulario de preinscripción.
+    </p>
+  </div>
+</section>

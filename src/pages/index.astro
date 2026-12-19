@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Carrera from '../components/Carrera.astro';
+import Plan from '../components/Plan.astro';
+import Cursado from '../components/Cursado.astro';
+import Inscripcion from '../components/Inscripcion.astro';
+import Faq from '../components/Faq.astro';
+import Contacto from '../components/Contacto.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base>
+  <Header />
+  <main id="contenido" tabindex="-1" class="focus:outline-none">
+    <Hero />
+    <Carrera />
+    <Plan />
+    <Cursado />
+    <Inscripcion />
+    <Faq />
+    <Contacto />
+  </main>
+  <Footer />
+</Base>

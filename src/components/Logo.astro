@@ -1,0 +1,40 @@
+---
+// Muestra el logo si el archivo existe en public/img/ (svg, png o webp).
+// Si falta, deja un recuadro con el nombre de la institución.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+  archivo: string; // nombre sin extensión, p. ej. "logo-unr"
+  nombre: string; // nombre completo de la institución (alt del logo)
+  corto?: string; // sigla para el recuadro en pantallas chicas
+  class?: string;
+}
+
+const { archivo, nombre, corto, class: clase = '' } = Astro.props;
+const extension = ['svg', 'png', 'webp'].find((ext) =>
+  existsSync(join(process.cwd(), 'public', 'img', `${archivo}.${ext}`)),
+);
+const src = extension ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}/img/${archivo}.${extension}` : null;
+---
+
+{src ? (
+  <img src={src} alt={nombre} class:list={['h-(--logo-h) w-auto', clase]} decoding="async" />
+) : (
+  <span
+    class:list={[
+      'inline-flex h-(--logo-h) items-center justify-center rounded-[3px] border border-current px-2 text-center text-[0.6875rem] leading-tight font-semibold',
+      clase,
+    ]}
+    data-logo-faltante={`public/img/${archivo}.png`}
+  >
+    {corto ? (
+      <>
+        <span class="logo-corto" aria-hidden="true">{corto}</span>
+        <span class="logo-largo">{nombre}</span>
+      </>
+    ) : (
+      nombre
+    )}
+  </span>
+)}

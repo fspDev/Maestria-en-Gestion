@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { sitio } from '../data/carrera';
+import fotoSede from '../assets/sede-san-antonio-de-arredondo.jpg';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const og = await getImage({ src: fotoSede, width: 1200, format: 'jpeg' });
+const ogImage = Astro.site ? new URL(og.src, Astro.site).href : og.src;
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{sitio.titulo}</title>
+    <meta name="description" content={sitio.descripcion} />
+    <meta name="theme-color" content="#5c6483" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content={sitio.titulo} />
+    <meta property="og:description" content={sitio.descripcion} />
+    <meta property="og:image" content={ogImage} />
+    {Astro.site && <link rel="canonical" href={new URL(`${base}/`, Astro.site).href} />}
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <a
+      href="#contenido"
+      class="fixed top-3 left-3 z-[200] -translate-y-24 rounded-[3px] bg-white px-4 py-3 font-semibold text-brand-800 shadow-lg transition-transform focus:translate-y-0"
+    >
+      Saltar al contenido
+    </a>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import { carrera, cohorte } from '../data/carrera';
+
+const datos: { icono: 'mixta' | 'sede' | 'reloj' | 'proyecto'; etiqueta: string; valor: string; detalle?: string }[] = [
+  { icono: 'mixta', etiqueta: 'Modalidad', valor: 'Mixta', detalle: 'Encuentros presenciales en la sede y clases virtuales sincrónicas.' },
+  { icono: 'sede', etiqueta: 'Sede', valor: carrera.sede, detalle: `${carrera.region}. En convenio con la ${carrera.convenio}.` },
+  { icono: 'reloj', etiqueta: 'Carga horaria', valor: `${carrera.horas} horas`, detalle: `${carrera.espacios} espacios curriculares más el trabajo final.` },
+  { icono: 'proyecto', etiqueta: 'Trabajo final', valor: carrera.trabajoFinal },
+];
+---
+
+<section id="cursado" class="bg-brand-50 py-16 sm:py-24" aria-labelledby="cursado-titulo">
+  <div class="container-page">
+    <header class="max-w-3xl">
+      <p class="eyebrow">Cursado</p>
+      <h2 id="cursado-titulo" class="section-title">Cursás en Punilla con el respaldo de la UNR</h2>
+    </header>
+
+    <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+      {datos.map((d) => (
+        <li class="rounded-md border border-line bg-white p-6">
+          <Icon nombre={d.icono} class="size-7 text-accent-500" />
+          <h3 class="mt-5 text-xs font-semibold tracking-[0.12em] text-muted uppercase">{d.etiqueta}</h3>
+          <p class="mt-1.5 text-lg leading-snug font-semibold text-brand-800">{d.valor}</p>
+          {d.detalle && <p class="mt-2 text-[0.9375rem] leading-relaxed text-muted">{d.detalle}</p>}
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-6 rounded-md border border-line bg-white p-6 sm:p-8">
+      <h3 class="text-lg font-semibold">Próxima cohorte</h3>
+      <dl class="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <dt class="text-sm text-muted">Fecha de inicio</dt>
+          <dd class="mt-1 font-semibold text-brand-800">{cohorte.inicio}</dd>
+        </div>
+        <div>
+          <dt class="text-sm text-muted">Días y horarios</dt>
+          <dd class="mt-1">
+            <p class="font-semibold text-brand-800">{cohorte.duracion}</p>
+            <ul class="mt-1.5 space-y-1 text-[0.9375rem] leading-snug text-muted">
+              {cohorte.cursado.map((c) => <li>{c}</li>)}
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-sm text-muted">Aranceles</dt>
+          <dd class="mt-1">
+            <ul class="space-y-1">
+              {cohorte.aranceles.map((a) => (
+                <li>
+                  <span class="text-[0.9375rem] text-muted">{a.concepto}:</span>{' '}
+                  <span class="font-semibold whitespace-nowrap text-brand-800">{a.monto}</span>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-sm text-muted">Coordinación</dt>
+          <dd class="mt-1">
+            <ul class="space-y-1 font-semibold text-brand-800">
+              {cohorte.coordinacion.map((c) => <li>{c}</li>)}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import Logos from './Logos.astro';
+import { carrera, contacto } from '../data/carrera';
+const anio = new Date().getFullYear();
+---
+
+<footer class="bg-brand-900 text-[0.9375rem] text-white/80">
+  <div class="container-page py-12">
+    <div class="logos-amplios flex flex-wrap items-center gap-x-8 gap-y-5 border-b border-white/15 pb-8 text-white [--logo-h:2.75rem]">
+      <Logos />
+    </div>
+
+    <div class="grid gap-8 pt-8 md:grid-cols-2">
+      <div>
+        <p class="font-semibold text-white">{carrera.nombreOficial}</p>
+        <p class="mt-2">{carrera.universidad} · {carrera.facultad}</p>
+      </div>
+      <div class="space-y-2">
+        <p>
+          <span class="text-white">Sede:</span> {carrera.sede}, {carrera.region}. En convenio con la {carrera.convenio}.
+        </p>
+        <p>
+          <a class="text-white hover:text-brand-200" href={`mailto:${contacto.email}`}>{contacto.email}</a>
+          <span aria-hidden="true"> · </span>
+          <a class="text-white hover:text-brand-200" href={contacto.whatsapp} target="_blank" rel="noopener">
+            WhatsApp {contacto.telefono}<span class="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <p class="mt-10 text-sm text-white/65">
+      © {anio} Maestría en Gestión Punilla · <a class="text-white/85 hover:text-white" href={carrera.urlFacultad} target="_blank" rel="noopener">
+        La carrera en la web de la Facultad<span class="sr-only"> (se abre en una pestaña nueva)</span>
+      </a>
+    </p>
+  </div>
+</footer>

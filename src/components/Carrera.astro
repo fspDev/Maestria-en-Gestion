@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import { carrera, destinatarios, objetivos, requisitos } from '../data/carrera';
+---
+
+<section id="carrera" class="py-16 sm:py-24" aria-labelledby="carrera-titulo">
+  <div class="container-page">
+    <header class="max-w-3xl">
+      <p class="eyebrow">La carrera</p>
+      <h2 id="carrera-titulo" class="section-title">Formación de posgrado para gestionar y acompañar instituciones educativas</h2>
+      <p class="section-intro">
+        Es una maestría profesional de la {carrera.universidad} que se cursa en el Valle de Punilla. Está pensada para
+        fortalecer tu tarea en la conducción, el asesoramiento y la mejora de las organizaciones educativas.
+      </p>
+    </header>
+
+    <div class="mt-12 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+      <div>
+        <h3 class="text-xl font-semibold">Objetivos</h3>
+        <p class="mt-2 text-muted">La carrera te prepara para:</p>
+        <ul class="mt-5 space-y-4">
+          {objetivos.map((o) => (
+            <li class="flex gap-3">
+              <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-accent-500">
+                <Icon nombre="check" class="size-4" />
+              </span>
+              <span class="leading-relaxed">{o}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <dl class="divide-y divide-line border-y border-line">
+        <div class="py-6">
+          <dt class="text-sm font-semibold tracking-wide text-muted uppercase">Destinada a</dt>
+          <dd class="mt-2 leading-relaxed">{destinatarios}</dd>
+        </div>
+        <div class="py-6">
+          <dt class="text-sm font-semibold tracking-wide text-muted uppercase">Requisitos de ingreso</dt>
+          <dd class="mt-2">
+            <ul class="space-y-3">
+              {requisitos.map((r) => (
+                <li class="relative pl-5 leading-relaxed before:absolute before:top-[0.65em] before:left-0 before:size-1.5 before:rounded-full before:bg-brand-400">{r}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+        <div class="py-6">
+          <dt class="text-sm font-semibold tracking-wide text-muted uppercase">Título que otorga</dt>
+          <dd class="mt-2">
+            <p class="text-lg leading-snug font-semibold text-brand-800">{carrera.titulo}</p>
+            <p class="mt-1 text-sm text-muted">{carrera.universidad} · {carrera.facultad}</p>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
