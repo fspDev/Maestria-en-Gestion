@@ -28,17 +28,17 @@ export const carrera = {
 // Próxima cohorte
 export const cohorte = {
   inicio: 'Marzo de 2027',
-  duracion: '16 meses de cursado',
-  cursado: [
-    'Un seminario por mes',
-    '7 seminarios presenciales (viernes y sábado)',
-    '9 seminarios virtuales',
+  // Cada ítem: cifra destacada + aclaración.
+  cursada: [
+    { valor: '16 meses de cursada', detalle: 'Un seminario por mes' },
+    { valor: '7 presenciales', detalle: 'Un viernes y sábado al mes' },
+    { valor: '9 virtuales', detalle: '100 % en línea' },
   ],
   aranceles: [
     { concepto: 'Matriculación', monto: '$150.000' },
     { concepto: 'Cuota mensual', monto: '$150.000' },
   ],
-  notaAranceles: 'Consultar por pago en cuotas',
+  notaAranceles: 'Consultar por pago en cuotas de matrícula',
   coordinacion: ['Lic. Rosana Ahumada', 'Lic. Cristina Tapia'],
 };
 

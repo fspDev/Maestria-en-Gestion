@@ -38,9 +38,13 @@ const datos: { icono: 'mixta' | 'sede' | 'reloj' | 'proyecto'; etiqueta: string;
         <div>
           <dt class="text-sm text-muted">Días y horarios</dt>
           <dd class="mt-1">
-            <p class="font-semibold text-brand-800">{cohorte.duracion}</p>
-            <ul class="mt-1.5 space-y-1 text-[0.9375rem] leading-snug text-muted">
-              {cohorte.cursado.map((c) => <li>{c}</li>)}
+            <ul class="space-y-3">
+              {cohorte.cursada.map((c) => (
+                <li>
+                  <span class="block font-semibold text-brand-800">{c.valor}</span>
+                  <span class="block text-[0.9375rem] leading-snug text-muted">{c.detalle}</span>
+                </li>
+              ))}
             </ul>
           </dd>
         </div>
@@ -55,7 +59,7 @@ const datos: { icono: 'mixta' | 'sede' | 'reloj' | 'proyecto'; etiqueta: string;
                 </li>
               ))}
             </ul>
-            <p class="mt-1.5 text-[0.9375rem] leading-snug text-muted">{cohorte.notaAranceles}</p>
+            <p class="mt-2 text-[0.8125rem] leading-snug text-muted">{cohorte.notaAranceles}</p>
           </dd>
         </div>
         <div>
