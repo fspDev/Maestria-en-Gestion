@@ -35,9 +35,10 @@ export const cohorte = {
     '9 seminarios virtuales',
   ],
   aranceles: [
-    { concepto: 'Matriculación', monto: '$130.000' },
-    { concepto: 'Cuota mensual', monto: '$130.000' },
+    { concepto: 'Matriculación', monto: '$150.000' },
+    { concepto: 'Cuota mensual', monto: '$150.000' },
   ],
+  notaAranceles: 'Consultar por pago en cuotas',
   coordinacion: ['Lic. Rosana Ahumada', 'Lic. Cristina Tapia'],
 };
 
